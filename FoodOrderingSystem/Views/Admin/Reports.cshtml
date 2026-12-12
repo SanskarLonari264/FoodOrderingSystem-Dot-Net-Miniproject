@@ -1,0 +1,207 @@
+﻿@{
+    ViewData["Title"] = "Admin Reports";
+}
+
+<div class="container mt-4 mb-5">
+
+    <!-- PAGE HEADER -->
+    <div class="text-center mb-4">
+        <h1>📊 Admin Reports</h1>
+        <p class="text-muted">
+            Food Ordering System Reports
+        </p>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="row g-4 mb-4">
+
+        <!-- Total Orders -->
+        <div class="col-md-3">
+            <div class="card shadow-sm border-primary h-100">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Total Orders</h5>
+
+                    <h2 class="text-primary">
+                        @ViewBag.TotalOrders
+                    </h2>
+
+                    <p class="mb-0">
+                        All Orders
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Sales -->
+        <div class="col-md-3">
+            <div class="card shadow-sm border-success h-100">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Total Sales</h5>
+
+                    <h2 class="text-success">
+                        ₹@Convert.ToDecimal(ViewBag.TotalSales).ToString("0.00")
+                    </h2>
+
+                    <p class="mb-0">
+                        Overall Sales
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Orders -->
+        <div class="col-md-3">
+            <div class="card shadow-sm border-info h-100">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Today's Orders</h5>
+
+                    <h2 class="text-info">
+                        @ViewBag.TodayOrders
+                    </h2>
+
+                    <p class="mb-0">
+                        Orders Today
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Sales -->
+        <div class="col-md-3">
+            <div class="card shadow-sm border-warning h-100">
+                <div class="card-body text-center">
+                    <h5 class="text-muted">Today's Sales</h5>
+
+                    <h2 class="text-warning">
+                        ₹@Convert.ToDecimal(ViewBag.TodaySales).ToString("0.00")
+                    </h2>
+
+                    <p class="mb-0">
+                        Sales Today
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ORDER STATUS REPORT -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h4 class="mb-4">
+                📦 Order Status Report
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Status</th>
+                            <th>Total Orders</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>🕐 Pending</td>
+                            <td>
+                                <span class="badge bg-secondary">
+                                    @ViewBag.PendingOrders
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>✅ Confirmed</td>
+                            <td>
+                                <span class="badge bg-primary">
+                                    @ViewBag.ConfirmedOrders
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>👨‍🍳 Preparing</td>
+                            <td>
+                                <span class="badge bg-warning text-dark">
+                                    @ViewBag.PreparingOrders
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>🛵 Out for Delivery</td>
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    @ViewBag.OutForDeliveryOrders
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>🎉 Delivered</td>
+                            <td>
+                                <span class="badge bg-success">
+                                    @ViewBag.DeliveredOrders
+                                </span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- REPORT SUMMARY -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h4 class="mb-3">
+                📈 Report Summary
+            </h4>
+
+            <div class="alert alert-info mb-0">
+                <strong>System Report:</strong>
+                The report displays overall orders, overall sales,
+                today's orders, today's sales, and order status details.
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ADMIN ACTIONS -->
+    <div class="text-center">
+
+        <a asp-controller="Admin"
+           asp-action="Dashboard"
+           class="btn btn-primary me-2">
+            📊 Dashboard
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="Orders"
+           class="btn btn-success me-2">
+            📦 Manage Orders
+        </a>
+
+        <a asp-controller="MenuAdmin"
+           asp-action="Index"
+           class="btn btn-warning">
+            🍔 Manage Menu
+        </a>
+
+    </div>
+
+</div>

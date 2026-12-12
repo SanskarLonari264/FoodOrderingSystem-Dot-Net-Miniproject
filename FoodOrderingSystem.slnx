@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FoodOrderingConsole/FoodOrderingConsole.csproj" Id="5a714e68-84fb-4012-8b7f-09c30610770b" />
+  <Project Path="FoodOrderingSystem/FoodOrderingSystem.csproj" />
+</Solution>

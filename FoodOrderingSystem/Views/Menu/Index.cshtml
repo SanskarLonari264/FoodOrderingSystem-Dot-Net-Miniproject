@@ -1,0 +1,142 @@
+﻿@model IEnumerable<FoodOrderingSystem.Models.MenuItem>
+
+@{
+    ViewData["Title"] = "Food Menu";
+}
+
+<div class="container mt-4">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+        <h1 class="fw-bold">🍽️ Food Ordering System</h1>
+        <p class="text-muted">
+            Delicious food, easy ordering!
+        </p>
+    </div>
+
+    <!-- Special Offer -->
+    <div class="alert alert-warning shadow-sm text-center">
+        <h4 class="fw-bold">🔥 Today's Special Offer</h4>
+        <p class="mb-0">
+            Order your favourite food and enjoy a great meal!
+        </p>
+    </div>
+
+    <!-- Search -->
+    <div class="row mb-4">
+        <div class="col-md-6 mx-auto">
+            <input type="text"
+                   id="foodSearch"
+                   class="form-control form-control-lg"
+                   placeholder="🔍 Search food..." />
+        </div>
+    </div>
+
+    <!-- Menu -->
+    <h2 class="text-center mb-4">🍔 Our Menu</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            No food items are available yet.
+        </div>
+    }
+    else
+    {
+        <div class="row" id="menuContainer">
+
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-4 food-card">
+
+                    <div class="card h-100 shadow-sm">
+
+                        <div class="card-body">
+
+                            <h4 class="card-title food-name">
+                                @item.Name
+                            </h4>
+
+                            <span class="badge bg-secondary mb-2">
+                                @item.Category
+                            </span>
+
+                            <p class="text-muted">
+                                @item.Description
+                            </p>
+
+                            <h4 class="text-success">
+                                ₹@item.Price
+                            </h4>
+
+                            @if (item.IsAvailable)
+                            {
+                                <span class="badge bg-success mb-3">
+                                    Available
+                                </span>
+
+                                <div>
+                                    <a asp-controller="Cart"
+                                       asp-action="Add"
+                                       asp-route-id="@item.MenuItemId"
+                                       class="btn btn-primary w-100">
+                                        🛒 Add to Cart
+                                    </a>
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">
+                                    Currently Unavailable
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+    <!-- Cart Button -->
+    <div class="text-center mt-3 mb-5">
+        <a asp-controller="Cart"
+           asp-action="Index"
+           class="btn btn-success btn-lg">
+            🛒 View My Cart
+        </a>
+    </div>
+
+</div>
+
+<!-- Search Script -->
+<script>
+
+    document.getElementById("foodSearch").addEventListener("keyup", function () {
+
+        var searchText = this.value.toLowerCase();
+
+        var cards = document.querySelectorAll(".food-card");
+
+        cards.forEach(function (card) {
+
+            var foodName = card
+                .querySelector(".food-name")
+                .textContent
+                .toLowerCase();
+
+            if (foodName.includes(searchText)) {
+                card.style.display = "";
+            }
+            else {
+                card.style.display = "none";
+            }
+
+        });
+
+    });
+
+</script>

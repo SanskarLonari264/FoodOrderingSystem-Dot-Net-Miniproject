@@ -1,0 +1,302 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+
+    int totalOrders = ViewBag.TotalOrders;
+    decimal totalSales = ViewBag.TotalSales;
+    int availableMenuItems = ViewBag.AvailableMenuItems;
+
+    int pendingOrders = ViewBag.PendingOrders;
+    int confirmedOrders = ViewBag.ConfirmedOrders;
+    int preparingOrders = ViewBag.PreparingOrders;
+    int outForDeliveryOrders = ViewBag.OutForDeliveryOrders;
+    int deliveredOrders = ViewBag.DeliveredOrders;
+}
+
+<div class="container mt-4 mb-5">
+
+    <!-- HEADER -->
+
+    <div class="text-center mb-4">
+
+        <h1 class="fw-bold">
+            👨‍💼 Admin Dashboard
+        </h1>
+
+        <p class="text-muted">
+            Food Ordering System Overview
+        </p>
+
+    </div>
+
+
+    <!-- MAIN STATISTICS -->
+
+    <div class="row g-4 mb-4">
+
+        <!-- TOTAL ORDERS -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-primary h-100">
+
+                <div class="card-body text-center">
+
+                    <div style="font-size:45px;">
+                        📦
+                    </div>
+
+                    <h5 class="text-muted">
+                        Total Orders
+                    </h5>
+
+                    <h2 class="text-primary fw-bold">
+                        @totalOrders
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- TOTAL SALES -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-success h-100">
+
+                <div class="card-body text-center">
+
+                    <div style="font-size:45px;">
+                        💰
+                    </div>
+
+                    <h5 class="text-muted">
+                        Total Sales
+                    </h5>
+
+                    <h2 class="text-success fw-bold">
+                        ₹@totalSales.ToString("0.00")
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- AVAILABLE MENU -->
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-warning h-100">
+
+                <div class="card-body text-center">
+
+                    <div style="font-size:45px;">
+                        🍔
+                    </div>
+
+                    <h5 class="text-muted">
+                        Available Menu Items
+                    </h5>
+
+                    <h2 class="text-warning fw-bold">
+                        @availableMenuItems
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ORDER STATUS -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h4 class="mb-4">
+                📊 Order Status
+            </h4>
+
+            <div class="row g-3">
+
+                <!-- PENDING -->
+
+                <div class="col-md">
+
+                    <div class="card bg-light border">
+
+                        <div class="card-body text-center">
+
+                            <h3>
+                                ⏳
+                            </h3>
+
+                            <h6>
+                                Pending
+                            </h6>
+
+                            <h3 class="text-secondary">
+                                @pendingOrders
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRMED -->
+
+                <div class="col-md">
+
+                    <div class="card bg-light border">
+
+                        <div class="card-body text-center">
+
+                            <h3>
+                                ✔️
+                            </h3>
+
+                            <h6>
+                                Confirmed
+                            </h6>
+
+                            <h3 class="text-primary">
+                                @confirmedOrders
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PREPARING -->
+
+                <div class="col-md">
+
+                    <div class="card bg-light border">
+
+                        <div class="card-body text-center">
+
+                            <h3>
+                                👨‍🍳
+                            </h3>
+
+                            <h6>
+                                Preparing
+                            </h6>
+
+                            <h3 class="text-warning">
+                                @preparingOrders
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OUT FOR DELIVERY -->
+
+                <div class="col-md">
+
+                    <div class="card bg-light border">
+
+                        <div class="card-body text-center">
+
+                            <h3>
+                                🛵
+                            </h3>
+
+                            <h6>
+                                Out for Delivery
+                            </h6>
+
+                            <h3 class="text-info">
+                                @outForDeliveryOrders
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DELIVERED -->
+
+                <div class="col-md">
+
+                    <div class="card bg-light border">
+
+                        <div class="card-body text-center">
+
+                            <h3>
+                                ✅
+                            </h3>
+
+                            <h6>
+                                Delivered
+                            </h6>
+
+                            <h3 class="text-success">
+                                @deliveredOrders
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADMIN ACTIONS -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-body text-center">
+
+            <h4 class="mb-4">
+                ⚙️ Admin Actions
+            </h4>
+
+            <a asp-controller="Admin"
+               asp-action="Orders"
+               class="btn btn-primary btn-lg me-2">
+
+                📦 Manage Orders
+
+            </a>
+
+            <a asp-controller="MenuAdmin"
+               asp-action="Index"
+               class="btn btn-success btn-lg">
+
+                🍔 Manage Menu
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,68 @@
+﻿@model IEnumerable<FoodOrderingSystem.Models.CartItem>
+
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">🧾 Checkout</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <h4>Order Summary</h4>
+
+            <hr />
+
+            @foreach (var item in Model)
+            {
+                <div class="d-flex justify-content-between mb-2">
+                    <span>
+                        @item.Name × @item.Quantity
+                    </span>
+
+                    <span>
+                        ₹@item.Total.ToString("0.00")
+                    </span>
+                </div>
+            }
+
+            <hr />
+
+            <div class="d-flex justify-content-between">
+                <strong>Total</strong>
+                <strong>
+                    ₹@Model.Sum(x => x.Total).ToString("0.00")
+                </strong>
+            </div>
+
+            <hr />
+
+            <p class="text-muted">
+                Order will be placed using your logged-in account.
+            </p>
+
+            <form asp-controller="Cart"
+                  asp-action="PlaceOrder"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit"
+                        class="btn btn-success btn-lg">
+                    ✅ Confirm Order
+                </button>
+
+                <a asp-controller="Cart"
+                   asp-action="Index"
+                   class="btn btn-secondary btn-lg">
+                    ← Back to Cart
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

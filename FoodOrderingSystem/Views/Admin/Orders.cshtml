@@ -1,0 +1,307 @@
+﻿@model IEnumerable<FoodOrderingSystem.Models.Order>
+
+@{
+    ViewData["Title"] = "Admin Orders";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="text-center mb-4">
+
+        <h1 class="fw-bold">
+            👨‍💼 Admin Order Management
+        </h1>
+
+        <p class="text-muted">
+            Manage customer orders and update their status.
+        </p>
+
+    </div>
+
+
+    <!-- Statistics -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm text-center">
+
+                <div class="card-body">
+
+                    <h2>
+                        @Model.Count()
+                    </h2>
+
+                    <p class="mb-0">
+                        📦 Total Orders
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm text-center">
+
+                <div class="card-body">
+
+                    <h2 class="text-warning">
+                        @Model.Count(x => x.Status == "Pending")
+                    </h2>
+
+                    <p class="mb-0">
+                        ⏳ Pending
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm text-center">
+
+                <div class="card-body">
+
+                    <h2 class="text-primary">
+                        @Model.Count(x => x.Status == "Preparing")
+                    </h2>
+
+                    <p class="mb-0">
+                        👨‍🍳 Preparing
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-3 mb-3">
+
+            <div class="card shadow-sm text-center">
+
+                <div class="card-body">
+
+                    <h2 class="text-success">
+                        @Model.Count(x => x.Status == "Delivered")
+                    </h2>
+
+                    <p class="mb-0">
+                        ✅ Delivered
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Orders Table -->
+
+    <div class="card shadow-sm">
+
+        <div class="card-header bg-dark text-white">
+
+            <h4 class="mb-0">
+                📦 Customer Orders
+            </h4>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info m-3">
+                    No orders found.
+                </div>
+            }
+            else
+            {
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover mb-0">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>
+                                    Order ID
+                                </th>
+
+                                <th>
+                                    Customer
+                                </th>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Amount
+                                </th>
+
+                                <th>
+                                    Status
+                                </th>
+
+                                <th>
+                                    Update
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var order in Model)
+                            {
+
+                                <tr>
+
+                                    <td>
+                                        <strong>
+                                            #@order.OrderId
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        @order.CustomerName
+                                    </td>
+
+                                    <td>
+                                        @order.OrderDate.ToString(
+                                            "dd MMM yyyy hh:mm tt")
+                                    </td>
+
+                                    <td>
+                                        ₹@order.TotalAmount.ToString("0.00")
+                                    </td>
+
+                                    <td>
+
+                                        @if (order.Status == "Pending")
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                ⏳ Pending
+                                            </span>
+                                        }
+                                        else if (order.Status == "Confirmed")
+                                        {
+                                            <span class="badge bg-info">
+                                                ✔ Confirmed
+                                            </span>
+                                        }
+                                        else if (order.Status == "Preparing")
+                                        {
+                                            <span class="badge bg-primary">
+                                                👨‍🍳 Preparing
+                                            </span>
+                                        }
+                                        else if (order.Status == "Out for Delivery")
+                                        {
+                                            <span class="badge bg-secondary">
+                                                🚴 Out for Delivery
+                                            </span>
+                                        }
+                                        else if (order.Status == "Delivered")
+                                        {
+                                            <span class="badge bg-success">
+                                                ✅ Delivered
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-dark">
+                                                @order.Status
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        <form asp-controller="Admin"
+                                              asp-action="UpdateStatus"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@order.OrderId" />
+
+                                            <select name="status"
+                                                    class="form-select form-select-sm mb-2">
+
+                                                <option value="Pending"
+                                                    selected="@(order.Status == "Pending")">
+                                                    Pending
+                                                </option>
+
+                                                <option value="Confirmed"
+                                                    selected="@(order.Status == "Confirmed")">
+                                                    Confirmed
+                                                </option>
+
+                                                <option value="Preparing"
+                                                    selected="@(order.Status == "Preparing")">
+                                                    Preparing
+                                                </option>
+
+                                                <option value="Out for Delivery"
+                                                    selected="@(order.Status == "Out for Delivery")">
+                                                    Out for Delivery
+                                                </option>
+
+                                                <option value="Delivered"
+                                                    selected="@(order.Status == "Delivered")">
+                                                    Delivered
+                                                </option>
+
+                                            </select>
+
+                                            <button type="submit"
+                                                    class="btn btn-primary btn-sm w-100">
+
+                                                Update
+
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            }
+
+        </div>
+
+    </div>
+
+</div>

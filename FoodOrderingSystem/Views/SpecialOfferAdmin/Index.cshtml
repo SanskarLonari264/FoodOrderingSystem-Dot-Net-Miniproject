@@ -1,0 +1,90 @@
+﻿@model IEnumerable<FoodOrderingSystem.Models.SpecialOffer>
+
+@{
+    ViewData["Title"] = "Special Offers";
+}
+
+<div class="container mt-4 mb-5">
+
+    <div class="text-center mb-4">
+
+        <h1>🎁 Special Offers</h1>
+
+        <p class="text-muted">
+            Enjoy our latest food offers and discounts!
+        </p>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            🎁 No active offers available right now.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+
+            @foreach (var offer in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card shadow-sm h-100 border-warning">
+
+                        <div class="card-body">
+
+                            <div class="text-center mb-3">
+                                <span style="font-size:50px;">
+                                    🎁
+                                </span>
+                            </div>
+
+                            <h4 class="card-title text-center">
+                                @offer.Title
+                            </h4>
+
+                            <p class="card-text text-muted text-center">
+                                @offer.Description
+                            </p>
+
+                            @if (offer.DiscountPercent.HasValue)
+                            {
+                                <div class="text-center mb-3">
+
+                                    <span class="badge bg-success fs-5">
+                                        @offer.DiscountPercent.Value.ToString("0.##")% OFF
+                                    </span>
+
+                                </div>
+                            }
+
+                            @if (offer.EndDate.HasValue)
+                            {
+                                <p class="text-center text-danger mb-0">
+                                    ⏰ Valid until
+                                    @offer.EndDate.Value.ToString("dd-MM-yyyy")
+                                </p>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+    <div class="text-center mt-4">
+
+        <a asp-controller="Menu"
+           asp-action="Index"
+           class="btn btn-primary">
+            🍔 View Menu
+        </a>
+
+    </div>
+
+</div>

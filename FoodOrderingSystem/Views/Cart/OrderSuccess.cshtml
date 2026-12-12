@@ -1,0 +1,310 @@
+﻿@model FoodOrderingSystem.Models.Order
+
+@{
+    ViewData["Title"] = "Order Confirmed";
+
+    var orderItems =
+        ViewBag.OrderItems
+        as List<FoodOrderingSystem.Models.CartItem>
+        ?? new List<FoodOrderingSystem.Models.CartItem>();
+
+    decimal subtotal = orderItems.Sum(x => x.Total);
+
+    string status = Model.Status ?? "Pending";
+
+    int progress = status switch
+    {
+        "Pending" => 20,
+        "Confirmed" => 40,
+        "Preparing" => 60,
+        "Out for Delivery" => 80,
+        "Delivered" => 100,
+        _ => 20
+    };
+}
+
+<div class="container mt-4 mb-5">
+
+    <!-- SUCCESS MESSAGE -->
+    <div class="text-center mb-4">
+
+        <div style="font-size:60px;">
+            ✅
+        </div>
+
+        <h1 class="text-success">
+            Order Confirmed!
+        </h1>
+
+        <p class="text-muted">
+            Thank you for ordering from FoodOrderingSystem.
+        </p>
+
+    </div>
+
+
+    <!-- ORDER INFORMATION -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h4 class="mb-3">
+                📦 Order Information
+            </h4>
+
+            <div class="row">
+
+                <div class="col-md-3">
+                    <strong>Order ID</strong>
+                    <p>#@Model.OrderId</p>
+                </div>
+
+                <div class="col-md-3">
+                    <strong>Customer</strong>
+                    <p>@Model.CustomerName</p>
+                </div>
+
+                <div class="col-md-3">
+                    <strong>Order Date</strong>
+                    <p>@Model.OrderDate.ToString("dd-MM-yyyy hh:mm tt")</p>
+                </div>
+
+                <div class="col-md-3">
+                    <strong>Status</strong>
+
+                    @if (status == "Delivered")
+                    {
+                        <p>
+                            <span class="badge bg-success fs-6">
+                                Delivered
+                            </span>
+                        </p>
+                    }
+                    else if (status == "Out for Delivery")
+                    {
+                        <p>
+                            <span class="badge bg-info text-dark fs-6">
+                                Out for Delivery
+                            </span>
+                        </p>
+                    }
+                    else if (status == "Preparing")
+                    {
+                        <p>
+                            <span class="badge bg-warning text-dark fs-6">
+                                Preparing
+                            </span>
+                        </p>
+                    }
+                    else if (status == "Confirmed")
+                    {
+                        <p>
+                            <span class="badge bg-primary fs-6">
+                                Confirmed
+                            </span>
+                        </p>
+                    }
+                    else
+                    {
+                        <p>
+                            <span class="badge bg-secondary fs-6">
+                                Pending
+                            </span>
+                        </p>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ORDER STATUS -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h4 class="mb-4">
+                🚚 Order Status
+            </h4>
+
+            <div class="progress"
+                 style="height:25px;">
+
+                <div class="progress-bar progress-bar-striped progress-bar-animated"
+                     role="progressbar"
+                     style="width:@progress%;">
+
+                    @progress%
+
+                </div>
+
+            </div>
+
+            <div class="row text-center mt-3">
+
+                <div class="col">
+                    <strong>🕐</strong>
+                    <br />
+                    Pending
+                </div>
+
+                <div class="col">
+                    <strong>✅</strong>
+                    <br />
+                    Confirmed
+                </div>
+
+                <div class="col">
+                    <strong>👨‍🍳</strong>
+                    <br />
+                    Preparing
+                </div>
+
+                <div class="col">
+                    <strong>🛵</strong>
+                    <br />
+                    Out for Delivery
+                </div>
+
+                <div class="col">
+                    <strong>🎉</strong>
+                    <br />
+                    Delivered
+                </div>
+
+            </div>
+
+            <div class="alert alert-info mt-4 mb-0">
+
+                <strong>Current Status:</strong>
+                @status
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ORDER ITEMS -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h4 class="mb-3">
+                🍔 Ordered Items
+            </h4>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered">
+
+                    <thead class="table-dark">
+
+                        <tr>
+                            <th>Food</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in orderItems)
+                        {
+                            <tr>
+
+                                <td>
+                                    @item.Name
+                                </td>
+
+                                <td>
+                                    ₹@item.Price.ToString("0.00")
+                                </td>
+
+                                <td>
+                                    @item.Quantity
+                                </td>
+
+                                <td>
+                                    ₹@item.Total.ToString("0.00")
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOTAL -->
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between mb-2">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong>
+                    ₹@subtotal.ToString("0.00")
+                </strong>
+
+            </div>
+
+            <hr />
+
+            <div class="d-flex justify-content-between">
+
+                <h4>
+                    Total Amount
+                </h4>
+
+                <h4 class="text-success">
+                    ₹@Model.TotalAmount.ToString("0.00")
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+    <div class="text-center">
+
+        <a asp-controller="Menu"
+           asp-action="Index"
+           class="btn btn-primary me-2">
+
+            🍔 Continue Shopping
+
+        </a>
+
+        <a asp-controller="Account"
+           asp-action="MyOrders"
+           class="btn btn-outline-success">
+
+            📦 My Orders
+
+        </a>
+
+    </div>
+
+</div>
